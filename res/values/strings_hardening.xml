@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hardening features ported from GrapheneOS -->
+<resources>
+    <string name="auto_reboot_title">Auto reboot</string>
+    <string name="auto_reboot_summary">Reboot if not unlocked for %1$s</string>
+    <string name="bluetooth_auto_off_title">Turn off Bluetooth automatically</string>
+    <string name="bluetooth_auto_off_summary">When nothing is connected for %1$s</string>
+    <string name="hardening_timeout_off">Off</string>
+    <string name="hardening_timeout_custom">Custom (%1$d seconds)</string>
+</resources>
