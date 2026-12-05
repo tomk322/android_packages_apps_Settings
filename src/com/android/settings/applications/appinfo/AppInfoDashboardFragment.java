@@ -191,6 +191,7 @@ public class AppInfoDashboardFragment extends DashboardFragment
                 Arrays.asList(appHibernationSettings));
 
         use(ExploitCompatPreferenceController.class).setPackage(packageName);
+        use(NativeDebuggingPreferenceController.class).setPackage(packageName);
 
         final WriteSystemSettingsPreferenceController writeSystemSettings =
                 use(WriteSystemSettingsPreferenceController.class);

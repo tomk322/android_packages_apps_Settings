@@ -165,6 +165,12 @@
         android:summary="@string/exploit_compat_summary"
         settings:controller="com.android.settings.applications.appinfo.ExploitCompatPreferenceController" />
 
+    <SwitchPreferenceCompat
+        android:key="native_debugging"
+        android:title="@string/native_debugging_title"
+        android:summary="@string/native_debugging_summary"
+        settings:controller="com.android.settings.applications.appinfo.NativeDebuggingPreferenceController" />
+
     <!-- Advanced apps settings -->
     <PreferenceCategory
         android:key="advanced_app_info"
