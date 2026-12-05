@@ -159,6 +159,12 @@
                 "com.android.settings.applications.appinfo.HibernationSwitchPreferenceController" />
     </PreferenceCategory>
 
+    <SwitchPreferenceCompat
+        android:key="exploit_compat"
+        android:title="@string/exploit_compat_title"
+        android:summary="@string/exploit_compat_summary"
+        settings:controller="com.android.settings.applications.appinfo.ExploitCompatPreferenceController" />
+
     <!-- Advanced apps settings -->
     <PreferenceCategory
         android:key="advanced_app_info"

@@ -153,10 +153,20 @@
         android:key="bluetooth_auto_off"
         android:title="@string/bluetooth_auto_off_title"
         android:dialogTitle="@string/bluetooth_auto_off_title"
-        android:entries="@array/bluetooth_auto_off_entries"
-        android:entryValues="@array/bluetooth_auto_off_values"
+        android:entries="@array/auto_off_timeout_entries"
+        android:entryValues="@array/auto_off_timeout_values"
         settings:keywords="@string/bluetooth_auto_off_title"
         settings:controller="com.android.settings.security.BluetoothAutoOffPreferenceController" />
+
+    <ListPreference
+        android:order="203"
+        android:key="wifi_auto_off"
+        android:title="@string/wifi_auto_off_title"
+        android:dialogTitle="@string/wifi_auto_off_title"
+        android:entries="@array/auto_off_timeout_entries"
+        android:entryValues="@array/auto_off_timeout_values"
+        settings:keywords="@string/wifi_auto_off_title"
+        settings:controller="com.android.settings.security.WifiAutoOffPreferenceController" />
 
     <Preference
         android:order="230"

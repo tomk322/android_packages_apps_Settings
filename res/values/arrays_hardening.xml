@@ -32,7 +32,7 @@
         <item>259200000</item>
     </string-array>
 
-    <string-array name="bluetooth_auto_off_entries" translatable="false">
+    <string-array name="auto_off_timeout_entries" translatable="false">
         <item>@string/hardening_timeout_off</item>
         <item>15 seconds</item>
         <item>30 seconds</item>
@@ -46,7 +46,7 @@
         <item>4 hours</item>
         <item>8 hours</item>
     </string-array>
-    <string-array name="bluetooth_auto_off_values" translatable="false">
+    <string-array name="auto_off_timeout_values" translatable="false">
         <item>0</item>
         <item>15000</item>
         <item>30000</item>
