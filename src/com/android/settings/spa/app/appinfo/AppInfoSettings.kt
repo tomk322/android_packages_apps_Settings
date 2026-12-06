@@ -175,6 +175,8 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             Enable16KbAppCompatPreference(app, packageInfoPresenter)
             ExploitCompatPreference(app, packageInfoPresenter)
             NativeDebuggingPreference(app, packageInfoPresenter)
+            RestrictMemoryDynCodeLoadingPreference(app, packageInfoPresenter)
+            RestrictStorageDynCodeLoadingPreference(app, packageInfoPresenter)
             UsageDataAppListProvider.InfoPageEntryItem(app)
         }
 

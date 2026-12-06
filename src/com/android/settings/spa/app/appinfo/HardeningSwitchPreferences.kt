@@ -53,7 +53,49 @@ fun NativeDebuggingPreference(app: ApplicationInfo, packageInfoPresenter: Packag
 }
 
 /**
- * A switch backed by the boolean system property <propPrefix><package name>. The setting is
+ * Per-app dynamic code loading restrictions (GrapheneOS), via memory and via storage. Off by
+ * default for apps that aren't system apps; system apps are always restricted, so the switches
+ * aren't shown for them. Backed by persist.security.memory_dcl.<package name> and
+ * persist.security.storage_dcl.<package name> ("restrict"), which ActivityManager reads when it
+ * starts the app's processes (see Zygote.shouldRestrictDynCodeLoading).
+ */
+@Composable
+fun RestrictMemoryDynCodeLoadingPreference(
+    app: ApplicationInfo,
+    packageInfoPresenter: PackageInfoPresenter,
+) {
+    if (app.isSystemApp) return
+    SysPropAppSwitchPreference(
+        app = app,
+        packageInfoPresenter = packageInfoPresenter,
+        // Keep in sync with Zygote.MEMORY_DCL_PROP_PREFIX and Zygote.DCL_RESTRICT
+        propPrefix = "persist.security.memory_dcl.",
+        onValue = "restrict",
+        titleResId = R.string.restrict_memory_dcl_title,
+        summaryResId = R.string.restrict_memory_dcl_summary,
+    )
+}
+
+@Composable
+fun RestrictStorageDynCodeLoadingPreference(
+    app: ApplicationInfo,
+    packageInfoPresenter: PackageInfoPresenter,
+) {
+    if (app.isSystemApp) return
+    SysPropAppSwitchPreference(
+        app = app,
+        packageInfoPresenter = packageInfoPresenter,
+        // Keep in sync with Zygote.STORAGE_DCL_PROP_PREFIX and Zygote.DCL_RESTRICT
+        propPrefix = "persist.security.storage_dcl.",
+        onValue = "restrict",
+        titleResId = R.string.restrict_storage_dcl_title,
+        summaryResId = R.string.restrict_storage_dcl_summary,
+    )
+}
+
+/**
+ * A switch backed by the system property <propPrefix><package name>, which is set to onValue
+ * when the switch is on and cleared when it's off ("true" means a boolean property). The setting is
  * applied when the app's processes are started, so changing it force-stops the app, after a
  * confirmation.
  */
@@ -64,10 +106,12 @@ private fun SysPropAppSwitchPreference(
     propPrefix: String,
     titleResId: Int,
     summaryResId: Int,
+    onValue: String = "true",
 ) {
     val context = LocalContext.current
     val presenter = remember(app, propPrefix) {
-        SysPropAppSwitchPresenter(context, app, packageInfoPresenter, propPrefix + app.packageName)
+        SysPropAppSwitchPresenter(
+            context, app, packageInfoPresenter, propPrefix + app.packageName, onValue)
     }
     val isCheckedState = presenter.isCheckedFlow.collectAsStateWithLifecycle(initialValue = null)
     SwitchPreference(remember(presenter) {
@@ -85,9 +129,13 @@ private class SysPropAppSwitchPresenter(
     private val app: ApplicationInfo,
     private val packageInfoPresenter: PackageInfoPresenter,
     private val propName: String,
+    private val onValue: String,
 ) {
     private val isChecked = OverridableFlow(flow {
-        emit(SystemProperties.getBoolean(propName, false))
+        emit(
+            if (onValue == "true") SystemProperties.getBoolean(propName, false)
+            else SystemProperties.get(propName) == onValue
+        )
     })
 
     val isCheckedFlow = isChecked.flow
@@ -107,7 +155,7 @@ private class SysPropAppSwitchPresenter(
 
     private fun apply(newChecked: Boolean) {
         try {
-            SystemProperties.set(propName, if (newChecked) "true" else "")
+            SystemProperties.set(propName, if (newChecked) onValue else "")
         } catch (e: RuntimeException) {
             Log.e(TAG, "unable to set $propName", e)
             return

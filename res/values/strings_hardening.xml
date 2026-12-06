@@ -11,6 +11,10 @@
     <string name="exploit_compat_summary">Use the standard memory allocator and a smaller (39-bit) address space for this app. Only turn this on if the app doesn\'t work otherwise. The app will be restarted.</string>
     <string name="native_debugging_title">Allow native debugging</string>
     <string name="native_debugging_summary">Let this app use ptrace, which debuggers, strace and proot need. Some anti-tampering code in banking apps and games needs it too. Only turn this on if the app doesn\'t work otherwise. The app will be restarted.</string>
+    <string name="restrict_memory_dcl_title">Restrict dynamic code loading via memory</string>
+    <string name="restrict_memory_dcl_summary">Don\'t let this app make memory executable, which apps use to run code that didn\'t come with them. Breaks apps with their own JIT compiler, such as browser engines, emulators and some games. No effect in exploit protection compatibility mode. The app will be restarted.</string>
+    <string name="restrict_storage_dcl_title">Restrict dynamic code loading via storage</string>
+    <string name="restrict_storage_dcl_summary">Don\'t let this app run native code from app storage, such as libraries or programs it downloaded. Breaks apps like Termux and apps that load code from Google Play services or microG. No effect in exploit protection compatibility mode. The app will be restarted.</string>
     <string name="hardening_app_restart_dlg_text">The app will be stopped to apply this setting.</string>
     <string name="hardening_timeout_off">Off</string>
     <string name="hardening_timeout_custom">Custom (%1$d seconds)</string>
