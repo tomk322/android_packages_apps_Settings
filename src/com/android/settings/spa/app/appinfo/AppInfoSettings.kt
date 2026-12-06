@@ -173,6 +173,8 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             AlarmsAndRemindersAppListProvider.InfoPageEntryItem(app)
             WriteSystemPreferencesAppListProvider.InfoPageEntryItem(app)
             Enable16KbAppCompatPreference(app, packageInfoPresenter)
+            ExploitCompatPreference(app, packageInfoPresenter)
+            NativeDebuggingPreference(app, packageInfoPresenter)
             UsageDataAppListProvider.InfoPageEntryItem(app)
         }
 

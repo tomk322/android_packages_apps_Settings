@@ -11,6 +11,7 @@
     <string name="exploit_compat_summary">Use the standard memory allocator and a smaller (39-bit) address space for this app. Only turn this on if the app doesn\'t work otherwise. The app will be restarted.</string>
     <string name="native_debugging_title">Allow native debugging</string>
     <string name="native_debugging_summary">Let this app use ptrace, which debuggers, strace and proot need. Some anti-tampering code in banking apps and games needs it too. Only turn this on if the app doesn\'t work otherwise. The app will be restarted.</string>
+    <string name="hardening_app_restart_dlg_text">The app will be stopped to apply this setting.</string>
     <string name="hardening_timeout_off">Off</string>
     <string name="hardening_timeout_custom">Custom (%1$d seconds)</string>
 </resources>
